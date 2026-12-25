@@ -8,14 +8,14 @@ Launchkey MK4 61 向けの非公式ライティングコントローラー＆常
 
 macOS 13.3 以降の Apple Silicon／Intel に対応します。どちらの形式でも同じ Keylume を使えます。
 
-- **PKG** を開き、インストーラの案内に従うと `/Applications/Keylume.app` がインストールされます。[PKG をダウンロード](https://github.com/lingmulongtai/Keylume-macOS/releases/download/v0.8.3/Keylume_0.8.3_universal.pkg)
-- **DMG** を開き、`Keylume.app` を「アプリケーション」にドラッグしてください。[DMG をダウンロード](https://github.com/lingmulongtai/Keylume-macOS/releases/download/v0.8.3/Keylume_0.8.3_universal.dmg)
+- **PKG** を開き、インストーラの案内に従うと `/Applications/Keylume.app` がインストールされます。[PKG をダウンロード](https://github.com/lingmulongtai/Keylume-macOS/releases/download/v0.9.0/Keylume_0.9.0_universal.pkg)
+- **DMG** を開き、`Keylume.app` を「アプリケーション」にドラッグしてください。[DMG をダウンロード](https://github.com/lingmulongtai/Keylume-macOS/releases/download/v0.9.0/Keylume_0.9.0_universal.dmg)
 
-公開中の v0.8.3 Preview は、PKG が未署名、アプリがアドホック署名です。Apple の公証も未取得のため、ダウンロード後に macOS がインストールや起動を止めることがあります。
+公開中の v0.9.0 Preview は、PKG が未署名、アプリがアドホック署名です。Apple の公証も未取得のため、ダウンロード後に macOS がインストールや起動を止めることがあります。
 
 Windows 版は [Keylume](https://github.com/lingmulongtai/Keylume) で開発・配布しています。
 
-Mac版はサイドバーからホーム、演奏、コントローラー、設定を切り替えます。サイドバーには macOS 26 以降で Liquid Glass、以前の対応バージョンで標準の半透明素材を使います。ライト・ダークの外観と「透明度を下げる」設定に対応します。
+Mac 版も Windows 版と共通のグラスモーフィック UI（フレームレス透過ウィンドウ＋デュアルレール・サイドバー）を採用しています。サイドバーの `PREFERENCES` から Clear glass と Focus mode を切り替えでき、`⌘K` で画面やプリセットを横断検索できます。
 
 ![Mac版ホームのダーク表示。中央に鍵盤とテスト演奏、左にナビゲーション](docs/images/macos-glass-home.png)
 
