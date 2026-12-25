@@ -10,6 +10,7 @@ mod sound_library;
 mod system;
 mod update_http;
 mod updater;
+mod window_glass;
 use crate::{
     device::hardware::MidiPacket,
     model::*,
@@ -33,8 +34,19 @@ fn show(app: &tauri::AppHandle) {
         let _ = w.show();
         let _ = w.set_focus();
     } else if let Some(main) = app.config().app.windows.iter().find(|w| w.label == "main") {
-        let _ = WebviewWindowBuilder::from_config(app, main).and_then(|builder| builder.build());
+        if let Ok(w) =
+            WebviewWindowBuilder::from_config(app, main).and_then(|builder| builder.build())
+        {
+            window_glass::apply(&w, false);
+        }
     }
+}
+#[tauri::command]
+fn set_window_glass(window: tauri::WebviewWindow, clear: bool) -> Result<(), String> {
+    if window.label() == "main" {
+        window_glass::apply(&window, clear);
+    }
+    Ok(())
 }
 #[tauri::command]
 fn get_state(core: tauri::State<'_, Arc<Core>>) -> Result<StateView, String> {
@@ -475,18 +487,6 @@ pub fn run() {
         .nth(1)
         .map(PathBuf::from);
     let builder = tauri::Builder::default();
-    #[cfg(target_os = "macos")]
-    let builder = builder.on_page_load(|webview, _| {
-        if webview.label() == "main" {
-            let _ = webview.with_webview(|platform| {
-                extern "C" {
-                    fn keylume_install_main_material(webview: *mut std::ffi::c_void);
-                }
-                // Tauri supplies the live WKWebView on the AppKit main thread.
-                unsafe { keylume_install_main_material(platform.inner()) };
-            });
-        }
-    });
     // Isolated MockDevice checks must not activate or exit an already running app.
     let builder = if smoke_report.is_some() {
         builder
@@ -513,7 +513,8 @@ pub fn run() {
             get_update_state,
             check_updates,
             dismiss_update,
-            open_update
+            open_update,
+            set_window_glass
         ])
         .setup(move |app| {
             let root = smoke_report
@@ -677,6 +678,8 @@ pub fn run() {
                 if let Some(w) = app.get_webview_window("main") {
                     w.close()?;
                 }
+            } else if let Some(w) = app.get_webview_window("main") {
+                window_glass::apply(&w, false);
             }
             system::listen();
             runtime::spawn(app.handle().clone(), core.clone(), rx);
